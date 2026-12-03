@@ -92,6 +92,12 @@ export async function generateMetadata({
         "x-default": `/${IDIOMAS[0]}`,
       },
     },
+    /* Propiedad de Google Search Console para https://www.biomads.com,
+       verificada por etiqueta HTML (sin acceso al DNS del dominio). Si se
+       quita, Search Console pierde la verificación. */
+    verification: {
+      google: "EdMJnKWNO_s387l0tY0oqvaG9DGevGi69rp4c8HXLIM",
+    },
   };
 }
 

@@ -22,6 +22,18 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      /**
+       * La dirección provisional ya no se sirve: todo lo que llegue a
+       * biomads.aisacreative.com va, con la misma ruta, al dominio propio.
+       * Permanente (308) para que Google traslade el posicionamiento y deje
+       * de mostrar la provisional en los resultados.
+       */
+      {
+        source: "/:ruta*",
+        has: [{ type: "host", value: "biomads.aisacreative.com" }],
+        destination: "https://www.biomads.com/:ruta*",
+        permanent: true,
+      },
       {
         source: "/proyectos/:ruta*",
         destination: `/${POR_DEFECTO}/proyectos/:ruta*`,
